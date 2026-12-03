@@ -1,0 +1,274 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secret Love ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #05070b;
+    color: #00ff9d;
+    font-family: monospace;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    padding: 20px;
+}
+
+.terminal {
+    width: 100%;
+    max-width: 450px;
+    background: rgba(5, 15, 15, 0.96);
+    border: 1px solid #00ff9d;
+    border-radius: 15px;
+    padding: 23px;
+    box-shadow: 0 0 25px #00ff9d35;
+    position: relative;
+    z-index: 2;
+}
+
+.top {
+    border-bottom: 1px solid #00ff9d55;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+    color: #fff;
+}
+
+.dots {
+    color: #00ff9d;
+    margin-bottom: 10px;
+    letter-spacing: 5px;
+}
+
+h2 {
+    font-size: 17px;
+    color: #00ff9d;
+}
+
+#output {
+    font-size: 13px;
+    line-height: 1.9;
+    min-height: 230px;
+    white-space: pre-line;
+}
+
+.cursor {
+    animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 13px;
+    border: 1px solid #00ff9d;
+    background: transparent;
+    color: #00ff9d;
+    border-radius: 8px;
+    font-family: monospace;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #00ff9d;
+    color: #000;
+    box-shadow: 0 0 20px #00ff9d;
+}
+
+#question, #success {
+    display: none;
+    text-align: center;
+    margin-top: 20px;
+}
+
+#question h3 {
+    color: white;
+    line-height: 1.7;
+    margin-bottom: 10px;
+}
+
+#success h1 {
+    color: #ff4d91;
+    margin-bottom: 15px;
+}
+
+#success p {
+    color: white;
+    line-height: 1.8;
+}
+
+.heart {
+    position: fixed;
+    top: -20px;
+    color: #ff4d91;
+    animation: fall linear forwards;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.small {
+    text-align: center;
+    color: #607d72;
+    font-size: 10px;
+    margin-top: 22px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="terminal">
+
+    <div class="top">
+        <div class="dots">● ● ●</div>
+        <h2>♡ SECRET LOVE TERMINAL</h2>
+        <small>Connection: HEART_SERVER.exe</small>
+    </div>
+
+    <div id="output"></div>
+    <span class="cursor">_</span>
+
+    <div id="question">
+        <h3>
+            ❤️ WILL YOU BE MY GIRL?
+            <br>
+            <small style="color:#00ff9d">
+                Aku ingin kamu menjadi bagian dari ceritaku.
+            </small>
+        </h3>
+
+        <button onclick="yes()">❤️ YES, I WANT!</button>
+        <button onclick="no()">🥺 NO, SORRY</button>
+    </div>
+
+    <div id="success">
+        <h1>❤️ ACCESS GRANTED!</h1>
+        <p>
+            YEAYYY! 🥹❤️<br><br>
+            Mulai hari ini, aku punya alasan
+            lebih banyak untuk tersenyum.<br><br>
+            Terima kasih sudah menerima aku.
+            Semoga kita bisa saling menjaga,
+            saling memahami, dan bahagia bersama.<br><br>
+            <b>I LOVE YOU! ❤️</b>
+        </p>
+    </div>
+
+    <div class="small">
+        ENCRYPTED WITH LOVE • 100% FOR YOU
+    </div>
+
+</div>
+
+<script>
+const messages = [
+    "[ SYSTEM INITIALIZING... ]",
+    "",
+    "> Connecting to someone's heart...",
+    "> Access granted ✓",
+    "> Searching for a special person...",
+    "> Target found: PUTRY ❤️",
+    "",
+    "[ SECRET FILE UNLOCKED ]",
+    "",
+    "Halo, Putry...",
+    "",
+    "Sepertinya ada sesuatu yang harus aku akui.",
+    "Sudah cukup lama aku menyimpan perasaan ini.",
+    "",
+    "Aku mencoba mengabaikannya,",
+    "tetapi semakin hari justru semakin sulit.",
+    "",
+    "Kamu tahu kenapa?",
+    "",
+    "Karena dari sekian banyak orang yang pernah aku temui,",
+    "cuma kamu yang berhasil membuat hari-hariku berbeda.",
+    "",
+    "Aku nggak tahu apakah kamu merasakan hal yang sama.",
+    "Tapi hari ini aku ingin berhenti menjadi pengagum rahasia.",
+    "",
+    "[ FINAL QUESTION DETECTED ]"
+];
+
+const output = document.getElementById("output");
+const question = document.getElementById("question");
+
+let line = 0;
+let char = 0;
+
+function typeText() {
+    if (line >= messages.length) {
+        question.style.display = "block";
+        return;
+    }
+
+    if (char < messages[line].length) {
+        output.innerHTML += messages[line][char] === "<"
+            ? "&lt;" : messages[line][char];
+        char++;
+        setTimeout(typeText, 30);
+    } else {
+        output.innerHTML += "\n";
+        line++;
+        char = 0;
+        setTimeout(typeText, 180);
+    }
+}
+
+typeText();
+
+function yes() {
+    question.style.display = "none";
+    output.style.display = "none";
+    document.querySelector(".cursor").style.display = "none";
+    document.getElementById("success").style.display = "block";
+
+    for (let i = 0; i < 35; i++) {
+        setTimeout(createHeart, i * 100);
+    }
+}
+
+function no() {
+    alert("Yakin nih? 🥺 Coba pikir sekali lagi yaa ❤️");
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = ["❤️","💗","💕","💖"][Math.floor(Math.random()*4)];
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (3 + Math.random()*4) + "s";
+    heart.style.fontSize = (15 + Math.random()*20) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 7000);
+}
+
+setInterval(createHeart, 700);
+</script>
+
+</body>
+</html>
